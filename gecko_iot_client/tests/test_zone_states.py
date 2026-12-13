@@ -153,9 +153,7 @@ class TestFlowZone(unittest.TestCase):
         self.assertEqual(zone.speed, 50.0)
         self.assertIsNotNone(zone.speed_config)
         self.assertEqual(zone.speed_config["stepIncrement"], 50)
-        self.assertIn(
-            FlowZoneCapabilities.SUPPORTS_SPEED_PRESETS, zone.capabilities
-        )
+        self.assertIn(FlowZoneCapabilities.SUPPORTS_SPEED_PRESETS, zone.capabilities)
         self.assertEqual([p.speed for p in zone.presets], [0, 50, 100])
 
 
