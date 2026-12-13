@@ -185,7 +185,8 @@ class TestOperationModeController(unittest.TestCase):
                 callback.reset_mock()
                 controller.set_mode_by_name(name)
                 callback.assert_called_once_with(
-                    "operationMode", {"operationMode": OperationMode.SUPER_SAVINGS.value}
+                    "operationMode",
+                    {"operationMode": OperationMode.SUPER_SAVINGS.value},
                 )
 
 

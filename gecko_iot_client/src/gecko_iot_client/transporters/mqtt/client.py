@@ -144,7 +144,8 @@ class MqttClient:
     def disconnect(self) -> None:
         """Disconnect from broker (intentional disconnect)."""
         with self._lock:
-            if not self._connected or not self._client:
+            # A dropped connection keeps _client alive, so it must still be stopped.
+            if not self._client:
                 return
             self._intentional_disconnect = True
             client = self._client

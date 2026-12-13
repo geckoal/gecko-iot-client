@@ -141,9 +141,7 @@ class TestZoneConfigurationParser(unittest.TestCase):
 
         self.assertIsNotNone(pump.speed_config)
         self.assertEqual(pump.speed_config["stepIncrement"], 50)
-        self.assertIn(
-            FlowZoneCapabilities.SUPPORTS_SPEED_PRESETS, pump.capabilities
-        )
+        self.assertIn(FlowZoneCapabilities.SUPPORTS_SPEED_PRESETS, pump.capabilities)
         self.assertEqual([p.speed for p in pump.presets], [0, 50, 100])
         self.assertEqual([p.name for p in pump.presets], ["Low", "Medium", "High"])
         self.assertIsNone(pump.speed)
