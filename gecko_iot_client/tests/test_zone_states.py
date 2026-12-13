@@ -2,6 +2,7 @@
 Unit tests for zone states and serialization functionality.
 """
 
+import json
 import unittest
 
 from src.gecko_iot_client.models.zone_types import (
@@ -198,6 +199,21 @@ class TestLightingZone(unittest.TestCase):
         self.assertEqual(self.lighting_zone.rgbi.g, 150)
         self.assertEqual(self.lighting_zone.rgbi.b, 200)
         self.assertIsNone(self.lighting_zone.rgbi.i)
+
+    def test_set_color_publishes_json_serializable_payload(self):
+        """The published desired state must survive json.dumps (RGB is a model)."""
+        published = []
+        self.lighting_zone.set_publish_callback(
+            lambda zone_type, zone_id, updates: published.append(updates)
+        )
+
+        self.lighting_zone.set_color(255, 128, 64, 200)
+
+        self.assertEqual(len(published), 1)
+        self.assertEqual(
+            json.loads(json.dumps(published[0])),
+            {"rgbi": {"r": 255, "g": 128, "b": 64, "i": 200}, "active": True},
+        )
 
     def test_set_effect(self):
         """Test setting lighting effect."""
