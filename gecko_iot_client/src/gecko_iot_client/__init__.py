@@ -279,6 +279,10 @@ class GeckoIotClient:
             configuration: Device configuration dictionary
         """
         self._logger.info("Configuration loaded.")
+        if configuration is None:
+            # Offline devices can answer the config request with no payload
+            self._logger.warning("Received an empty device configuration")
+            configuration = {}
         self._configuration = configuration
 
         zones_config = configuration.get("zones", {})
